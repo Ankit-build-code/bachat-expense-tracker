@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bachat & Expense Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Bachat & Expense Tracker</h1>
+    <p class="subtitle">Daily kharcha (expense) aur bachat (saving) ka hisab</p>
+
+    <div class="cards">
+      <div class="card">
+        <span>Total Expense</span>
+        <strong id="totalExpense">₹0</strong>
+      </div>
+      <div class="card">
+        <span>Total Bachat</span>
+        <strong id="totalSaving">₹0</strong>
+      </div>
+      <div class="card">
+        <span>Net Balance</span>
+        <strong id="netBalance">₹0</strong>
+      </div>
+    </div>
+
+    <form id="entryForm" class="form-box">
+      <input type="text" id="title" placeholder="Kya kharcha ya bachat hui?" required />
+      <select id="entryType">
+        <option value="expense">Expense (Kharcha)</option>
+        <option value="saving">Bachat (Saving)</option>
+      </select>
+      <select id="category">
+        <option value="Food">Food</option>
+        <option value="Travel">Travel</option>
+        <option value="Bills">Bills</option>
+        <option value="Savings">Savings</option>
+        <option value="General">General</option>
+      </select>
+      <input type="number" id="amount" placeholder="Amount (₹)" step="0.01" min="0.01" required />
+      <button type="submit">Add</button>
+    </form>
+
+    <p id="errorBox" class="error"></p>
+
+    <div class="filter-row">
+      <label for="filterCategory">Filter by Category:</label>
+      <select id="filterCategory">
+        <option value="All">All</option>
+        <option value="Food">Food</option>
+        <option value="Travel">Travel</option>
+        <option value="Bills">Bills</option>
+        <option value="Savings">Savings</option>
+        <option value="General">General</option>
+      </select>
+    </div>
+
+    <ul id="entriesList" class="list"></ul>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
